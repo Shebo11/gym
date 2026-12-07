@@ -1,0 +1,20 @@
+name: swap
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swap files
+        run: |
+          set -e
+          f=$(ls -1 *.html | grep -v '^index.html$' | head -1)
+          echo "swapping in $f"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f "$f" index.html
+          git commit -m "Deploy new design as index.html"
+          git push
